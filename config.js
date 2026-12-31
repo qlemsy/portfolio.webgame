@@ -26,13 +26,13 @@ export const config = {
       name: 'This portfolio',
       desc: 'A small 3D game made with Three.js: a quilt, a fluffy dog and a laptop you can walk on. Every model is generated in code.',
       lang: 'JavaScript',
-      url: 'https://github.com/qlemsy/qlemsy.github.io',
+      url: 'https://github.com/qlemsy/portfolio.webgame',
     },
   ],
 
   github: {
     user: 'qlemsy',
     showRepos: true,
-    hide: ['qlemsy', 'qlemsy.github.io'],
+    hide: ['qlemsy', 'portfolio.webgame'],
   },
 };

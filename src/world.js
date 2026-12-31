@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js';
-import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from '../lib/RoundedBoxGeometry.js';
+import { mergeGeometries } from '../lib/BufferGeometryUtils.js';
 import { glyphs } from './glyphs.js';
 import * as T from './textures.js';
 import { flatten, heightAt, makeQuilt, makeDecal, isOnBed, HALF_W, HALF_D } from './terrain.js';
