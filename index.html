@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andy, software and web developer</title>
+<meta name="description" content="A playable 3D portfolio. Run around a giant bed as a fluffy dog, find the cookies, open the projects and message Andy.">
+<meta name="theme-color" content="#FF9C8A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andy, software and web developer">
+<meta property="og:description" content="A playable 3D portfolio with a fluffy dog, cookies and open boxes full of projects.">
+<meta property="og:url" content="https://qlemsy.github.io/">
+<meta property="og:image" content="https://qlemsy.github.io/media/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="scene" aria-label="3D scene: a small fluffy dog on a giant quilted bed" role="img"></canvas>
+
+<main id="intro">
+  <h1>Andy, software and web developer</h1>
+  <p id="lead">I build clean interfaces and open-source tools.</p>
+  <div class="row">
+    <button id="play" class="btn sun" type="button" disabled>Making the bed</button>
+    <a class="btn plain" href="https://t.me/andybtl" target="_blank" rel="noopener">Message on Telegram</a>
+  </div>
+</main>
+
+<header id="hud">
+  <nav aria-label="Sections">
+    <button type="button" data-go="about">About</button>
+    <button type="button" data-go="projects">Projects</button>
+    <button type="button" data-go="contacts">Contacts</button>
+  </nav>
+  <div class="side">
+    <span id="cookies" role="status" aria-label="Cookies found"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#C67B3C" d="M12 1.500a10.5 10.5 0 1 0 10.5 11 4 4 0 0 1-4.6-3.4 4 4 0 0 1-4-4.700A4 4 0 0 1 12 1.500Z"/><g fill="#4A2616"><circle cx="8" cy="8.5" r="1.7"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="13" cy="12.3" r="1.7"/><circle cx="13.5" cy="18" r="1.5"/></g></svg><b id="count">0/12</b></span>
+    <button id="sound" type="button" aria-pressed="true" aria-label="Sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500Z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.300a8 8 0 0 1 0 11.4"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+    </button>
+    <button type="button" class="btn sun small" data-go="telegram">Telegram</button>
+  </div>
+</header>
+
+<button id="prompt" type="button" hidden><span></span><kbd>E</kbd></button>
+<div id="bark" aria-hidden="true">Woof!</div>
+<p id="hint"></p>
+<div id="touch"><button id="jump" type="button">Jump</button></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+
+<aside id="panel" role="dialog" aria-labelledby="ptitle" hidden>
+  <button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <h2 id="ptitle"></h2>
+  <div id="pbody"></div>
+</aside>
+
+<section id="plain" hidden>
+  <h1>Andy</h1>
+  <p>Software and web developer. I build clean interfaces and open-source tools.</p>
+  <p id="why"></p>
+  <ul>
+    <li><a href="https://t.me/andybtl">Telegram: @andybtl</a></li>
+    <li><a href="mailto:batalandrij@gmail.com">batalandrij@gmail.com</a></li>
+    <li><a href="https://github.com/qlemsy">GitHub: qlemsy</a></li>
+    <li><a href="https://x.com/Batyalaan">X: @Batyalaan</a></li>
+    <li><a href="https://bsky.app/profile/batalandrij.bsky.social">Bluesky: batalandrij.bsky.social</a></li>
+    <li><a href="https://www.reddit.com/user/AndyBtl">Reddit: u/AndyBtl</a></li>
+  </ul>
+</section>
+
+<script>
+window.showPlain = why => {
+  document.body.className = 'flat';
+  document.getElementById('plain').hidden = false;
+  document.getElementById('why').textContent = why;
+};
+if (location.protocol === 'file:') showPlain('The 3D version needs a web server: open this folder with Live Server in VS Code, or publish it on GitHub Pages.');
+</script>
+<noscript><style>#plain{display:block!important}#intro,#hud,#scene{display:none}</style></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
